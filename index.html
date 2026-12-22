@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РЕЗЕРВПОИНТ — Инженерные решения</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo">РЕЗЕРВ<span>ПОИНТ</span></a>
+        <nav class="nav-links">
+            <a href="#catalog">Каталог</a>
+            <a href="#services">Услуги</a>
+            <a href="#rent">Аренда</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="search-cart">
+            <div class="search-box">
+                <input type="text" placeholder="Поиск по сайту">
+                <button aria-label="Поиск">🔍</button>
+            </div>
+            <button class="cart-btn" id="openCartBtn" aria-label="Корзина">
+                🛒
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Инженерные решения для бесперебойного энергоснабжения</h1>
+        <p>Проектирование, поставка, монтаж и сервис генераторов и систем резервного питания</p>
+        <a href="#catalog" class="btn-primary">Перейти в каталог</a>
+    </div>
+</section>
+
+<section class="catalog-section container" id="catalog">
+    <h2 class="catalog-title">Каталог генераторов</h2>
+    <div class="catalog-layout">
+        <aside class="filters-card">
+            <h3 class="filters-title">Фильтры</h3>
+
+            <div class="filter-group">
+                <label class="filter-label">Наличие</label>
+                <select class="filter-select" id="filterStock">
+                    <option value="all">Все</option>
+                    <option value="in">В наличии</option>
+                    <option value="order">Под заказ</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Стоимость, ₽</label>
+                <div class="price-inputs">
+                    <input type="number" id="priceMin" value="0" min="0">
+                    <input type="number" id="priceMax" value="450000" min="0">
+                </div>
+                <input type="range" class="range-slider" id="priceRange" min="0" max="450000" value="450000">
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Бренд</label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-label"><input type="checkbox" class="brand-filter" value="A-iPower"> A-iPower</label>
+                    <label class="checkbox-label"><input type="checkbox" class="brand-filter" value="AiGento"> AiGento</label>
+                    <label class="checkbox-label"><input type="checkbox" class="brand-filter" value="Suneka"> Suneka</label>
+                    <label class="checkbox-label"><input type="checkbox" class="brand-filter" value="Katalor"> Katalor</label>
+                    <label class="checkbox-label"><input type="checkbox" class="brand-filter" value="TecEner"> TecEner</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Тип топлива</label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-label"><input type="checkbox" class="fuel-filter" value="Бензин"> Бензин</label>
+                    <label class="checkbox-label"><input type="checkbox" class="fuel-filter" value="Дизель"> Дизель</label>
+                    <label class="checkbox-label"><input type="checkbox" class="fuel-filter" value="Газ/бензин"> Газ/бензин</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Мощность, кВт</label>
+                <select class="filter-select">
+                    <option>Любая</option>
+                    <option>до 5 кВт</option>
+                    <option>5 - 10 кВт</option>
+                    <option>от 10 кВт</option>
+                </select>
+            </div>
+        </aside>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+</section>
+
+<section class="contact-section" id="contacts">
+    <div class="container contact-grid">
+        <div class="contact-info">
+            <h2>Остались вопросы?</h2>
+            <p>Оставьте заявку — мы перезвоним и ответим на все ваши вопросы</p>
+            <ul class="contact-list">
+                <li><span class="contact-icon">📞</span> +7 (800) 123-45-67</li>
+                <li><span class="contact-icon">✉️</span> info@rezervpoint.ru</li>
+                <li><span class="contact-icon">📍</span> г. Москва, ул. Энергетическая, д. 15</li>
+            </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <input type="text" class="form-input" placeholder="Как вас зовут?" required>
+            <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__" required>
+            <textarea class="form-input" placeholder="Сообщение"></textarea>
+            <div class="form-footer">
+                <button type="submit" class="form-submit">Отправить</button>
+                <label class="form-agreement">
+                    <input type="checkbox" required checked>
+                    <span>Нажимая кнопку вы соглашаетесь с условиями оферты и даете согласие на обработку персональных данных</span>
+                </label>
+            </div>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="#catalog">Каталог</a>
+            <a href="#services">Услуги</a>
+            <a href="#rent">Аренда</a>
+            <a href="#contacts">Контакты</a>
+            <a href="#">О компании</a>
+            <a href="#">Доставка</a>
+        </div>
+        <div class="copyright">
+            © 2026 РЕЗЕРВПОИНТ — инженерные решения для бесперебойного энергоснабжения
+        </div>
+    </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h2>Корзина</h2>
+        <button class="cart-close" id="closeCartBtn" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+        <div class="cart-total">
+            <span>Итого:</span>
+            <strong id="cartTotal">0 ₽</strong>
+        </div>
+        <button class="cart-checkout" id="checkoutBtn">Оформить заказ</button>
+        <button class="cart-clear" id="clearCartBtn">Очистить корзину</button>
+    </div>
+</aside>
+
+<div class="checkout-overlay" id="checkoutOverlay"></div>
+<div class="checkout-modal" id="checkoutModal">
+    <div class="checkout-header">
+        <h2 id="checkoutTitle">Оформление заказа</h2>
+        <button class="checkout-close" id="closeCheckoutBtn" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="checkout-body" id="checkoutBody">
+        <div class="checkout-step" id="checkoutFormStep">
+            <div class="checkout-section">
+                <h3>Контактные данные</h3>
+                <input type="text" class="form-input" id="orderName" placeholder="ФИО получателя *" required>
+                <input type="tel" class="form-input" id="orderPhone" placeholder="Телефон *" required>
+                <input type="email" class="form-input" id="orderEmail" placeholder="Email">
+            </div>
+
+            <div class="checkout-section">
+                <h3>Способ доставки</h3>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="delivery" value="pickup" checked>
+                        <span>Самовывоз (г. Москва, ул. Энергетическая, д. 15)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="delivery" value="courier">
+                        <span>Курьером по Москве</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="delivery" value="transport">
+                        <span>Транспортной компанией (по РФ)</span>
+                    </label>
+                </div>
+                <div class="address-block" id="addressBlock" style="display:none;">
+                    <input type="text" class="form-input" id="orderAddress" placeholder="Адрес доставки">
+                </div>
+            </div>
+
+            <div class="checkout-section">
+                <h3>Оплата</h3>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="payment" value="card" checked>
+                        <span>Банковской картой</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="payment" value="invoice">
+                        <span>По счёту (для юр. лиц)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="payment" value="cash">
+                        <span>Наличными при получении</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="checkout-section">
+                <h3>Комментарий к заказу</h3>
+                <textarea class="form-input" id="orderComment" placeholder="Дополнительные пожелания"></textarea>
+            </div>
+
+            <label class="form-agreement checkout-agreement">
+                <input type="checkbox" id="orderAgree" checked>
+                <span>Подтверждаю согласие с условиями оферты и обработкой персональных данных</span>
+            </label>
+
+            <div class="checkout-sum">
+                <span>Сумма заказа:</span>
+                <strong id="checkoutTotal">0 ₽</strong>
+            </div>
+
+            <div class="checkout-actions">
+                <button class="checkout-submit" id="confirmOrderBtn">Подтвердить заказ</button>
+                <button class="checkout-back" id="backToCartBtn">Назад в корзину</button>
+            </div>
+        </div>
+
+        <div class="checkout-success" id="checkoutSuccess" style="display:none;">
+            <div class="success-icon">✓</div>
+            <h3>Заказ успешно оформлен!</h3>
+            <p>Номер вашего заказа: <strong id="orderNumber"></strong></p>
+            <p>Менеджер свяжется с вами в ближайшее время для уточнения деталей.</p>
+            <button class="checkout-submit" id="finishOrderBtn">Отлично</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
